@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Team accounts')}"></head>
+<body>
+<header th:replace="~{fragments :: header('team')}"></header>
+<main class="container">
+    <div class="page-heading"><div><div class="eyebrow">YOUR STORE TEAM</div><h1>Team accounts</h1></div></div>
+    <div th:replace="~{fragments :: messages}"></div>
+    <div class="team-grid"><section class="panel"><div class="section-heading"><h2>Accounts</h2></div><div class="table-scroll"><table><thead><tr><th>Username</th><th>Role</th></tr></thead><tbody><tr th:each="u : ${users}"><td><strong th:text="${u.username}"></strong></td><td><span class="badge" th:classappend="${u.role == 'ADMIN' ? 'positive' : 'neutral'}" th:text="${u.role == 'ADMIN' ? 'Administrator' : 'Employee'}"></span></td></tr></tbody></table></div></section>
+    <section class="panel form-panel"><h2>Add an account</h2><p class="form-hint">Employees can view stock and record operations. Administrators can also manage products, imports and accounts.</p><form th:action="@{/users}" method="post" class="stack"><label>Username<input name="username" required minlength="3" maxlength="40" pattern="[a-zA-Z0-9._-]{3,40}" autocomplete="off"></label><label>Password<input name="password" type="password" required minlength="10" maxlength="64" autocomplete="new-password"></label><label>Role<select name="role"><option value="STAFF">Employee</option><option value="ADMIN">Administrator</option></select></label><button class="button primary" type="submit">Create account</button></form></section></div>
+</main>
+</body>
+</html>

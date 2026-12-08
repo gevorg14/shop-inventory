@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Import products')}"></head>
+<body>
+<header th:replace="~{fragments :: header('products')}"></header>
+<main class="container narrow">
+    <a class="subtle-link" href="/products">Back to products</a>
+    <div class="page-heading"><div><div class="eyebrow">ADD YOUR CATALOGUE</div><h1>Import products.</h1></div></div>
+    <div th:replace="~{fragments :: messages}"></div>
+    <section class="panel form-panel"><h2>Start with the template</h2><p class="muted">UTF-8 CSV, comma separated. Up to 2,000 new products, 1 MB per file. Use decimal points for prices.</p><a class="button secondary" href="/import/template.csv">Download import template</a><p class="form-hint">Products start with zero stock. Record receipts to add quantities. The stock export has an extra quantity column and cannot be imported directly.</p><p class="form-hint">If any row is invalid or a SKU or barcode already exists, the whole import is cancelled.</p><form th:action="@{/import}" method="post" enctype="multipart/form-data" class="stack"><label>CSV file<input type="file" name="file" accept=".csv,text/csv" required></label><div class="form-actions"><a class="button secondary" href="/products">Cancel</a><button class="button primary" type="submit">Import products</button></div></form></section>
+</main>
+</body>
+</html>
