@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Products')}"></head>
+<body>
+<header th:replace="~{fragments :: header('products')}"></header>
+<main class="container">
+    <div class="page-heading"><div><div class="eyebrow">YOUR CATALOGUE</div><h1>Products<span class="heading-count" th:text="${products.totalElements}"></span></h1></div><div class="actions"><a class="button secondary" href="/export/products.csv">Export stock</a><a th:if="${isAdmin}" class="button secondary" href="/import">Import CSV</a><a th:if="${isAdmin}" class="button primary" href="/products/new">+ Add product</a></div></div>
+    <div th:replace="~{fragments :: messages}"></div>
+    <section class="panel">
+        <form action="/products" method="get" class="filters">
+            <label class="search-label"><span class="sr-only">Search products</span><input type="search" name="q" th:value="${q}" placeholder="Search name, SKU or scan barcode" maxlength="120"></label>
+            <label><span class="sr-only">Category</span><select name="category"><option value="">All categories</option><option th:each="c : ${categories}" th:value="${c}" th:text="${c}" th:selected="${c == category}"></option></select></label>
+            <label class="check"><input type="checkbox" name="low" value="true" th:checked="${low}">Low stock</label>
+            <label class="check"><input type="checkbox" name="archived" value="true" th:checked="${archived}">Archived</label><button class="button secondary" type="submit">Apply</button><a class="subtle-link" href="/products">Reset</a>
+        </form>
+        <div class="table-scroll"><table><thead><tr><th>Product</th><th>Category</th><th class="number">Purchase</th><th class="number">Sale</th><th class="number">Stock</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody>
+        <tr th:each="p : ${products.content}">
+            <td><strong th:text="${p.name}"></strong><small th:text="${p.sku}"></small><small th:if="${p.barcode}" th:text="${p.barcode}"></small></td><td th:text="${p.category}"></td>
+            <td class="number" th:text="${@view.money(p.purchasePrice)}"></td><td class="number" th:text="${@view.money(p.salePrice)}"></td><td class="number"><strong th:text="${p.quantity}"></strong><small th:text="${'min ' + p.minStock}"></small></td>
+            <td><span class="badge" th:classappend="${!p.active ? 'neutral' : (p.quantity == 0 ? 'danger' : (p.lowStock ? 'warning' : 'positive'))}" th:text="${!p.active ? 'Archived' : (p.quantity == 0 ? 'Out of stock' : (p.lowStock ? 'Low stock' : 'In stock'))}"></span></td>
+            <td><div class="row-actions" th:if="${p.active}"><a class="text-link" th:href="@{/movements/new(productId=${p.id})}">Stock</a><a th:if="${isAdmin}" class="subtle-link" th:href="@{/products/{id}/edit(id=${p.id})}">Edit</a></div></td>
+        </tr><tr th:if="${products.empty}"><td colspan="7" class="empty">No products found. Try another search or add your first product.</td></tr>
+        </tbody></table></div>
+        <div class="pagination"><span th:text="${products.totalElements + ' products'}"></span><div><a class="button secondary small-button" th:if="${products.hasPrevious()}" th:href="@{/products(page=${products.number - 1},q=${q},category=${category},low=${low},archived=${archived})}">Previous</a><span th:text="${'Page ' + (products.number + 1) + ' of ' + T(java.lang.Math).max(1, products.totalPages)}"></span><a class="button secondary small-button" th:if="${products.hasNext()}" th:href="@{/products(page=${products.number + 1},q=${q},category=${category},low=${low},archived=${archived})}">Next</a></div></div>
+    </section>
+</main>
+</body>
+</html>

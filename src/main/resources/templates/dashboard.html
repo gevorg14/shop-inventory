@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Overview')}"></head>
+<body>
+<header th:replace="~{fragments :: header('overview')}"></header>
+<main class="container">
+    <div class="page-heading"><div><div class="eyebrow">ONE STORE. ONE CLEAR VIEW.</div><h1>Your stock, at a glance.</h1></div><a class="button primary" href="/movements/new"><span class="plus">+</span> Record operation</a></div>
+    <div th:replace="~{fragments :: messages}"></div>
+    <section class="stats" aria-label="Inventory summary">
+        <article class="stat featured"><span class="stat-label">Stock value <span>EUR</span></span><strong th:text="${@view.money(value)}"></strong><span class="stat-foot">At purchase price</span><div class="stat-decoration"></div></article>
+        <article class="stat"><span class="stat-label">Active products</span><strong th:text="${productCount}"></strong><a class="stat-foot" href="/products">View catalogue</a></article>
+        <article class="stat"><span class="stat-label">Units in stock</span><strong th:text="${units}"></strong><span class="stat-foot">Across all products</span></article>
+        <article class="stat"><span class="stat-label">Running low</span><strong class="amber-text" th:text="${lowCount}"></strong><a class="stat-foot" href="/products?low=true">Check stock levels</a></article>
+    </section>
+    <section class="panel">
+        <div class="section-heading"><div><h2>Needs a restock</h2><p class="muted">At or below your minimum stock level.</p></div><a class="text-link" href="/products?low=true">View all</a></div>
+        <div class="restock-grid" th:if="${!#lists.isEmpty(lowProducts)}">
+            <a class="restock-item" th:each="p : ${lowProducts}" th:href="@{/movements/new(productId=${p.id})}"><span class="product-icon" th:text="${#strings.substring(p.name,0,1)}"></span><div><strong th:text="${p.name}"></strong><small th:text="${p.sku}"></small></div><div class="restock-number"><strong th:text="${p.quantity}"></strong><small th:text="${'min ' + p.minStock}"></small></div></a>
+        </div>
+        <div th:if="${#lists.isEmpty(lowProducts)}" class="empty">All stocked up. No low-stock products.</div>
+    </section>
+    <section class="panel"><div class="section-heading"><h2>Recent operations</h2><a class="text-link" href="/movements">View history</a></div><div th:replace="~{fragments :: operationTable(${recent})}"></div></section>
+    <footer>Stockroom <span>One warehouse · EUR</span></footer>
+</main>
+</body>
+</html>
