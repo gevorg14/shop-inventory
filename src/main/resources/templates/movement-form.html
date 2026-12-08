@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Record operation')}"></head>
+<body>
+<header th:replace="~{fragments :: header('movements')}"></header>
+<main class="container narrow">
+    <a class="subtle-link" href="/movements">Back to operations</a>
+    <div class="page-heading"><div><div class="eyebrow">KEEP YOUR STOCK UP TO DATE</div><h1>Record an operation.</h1></div></div>
+    <div th:replace="~{fragments :: messages}"></div>
+    <div th:if="${#lists.isEmpty(choices)}" class="panel form-panel empty">No active products yet. <a th:if="${isAdmin}" class="text-link" href="/products/new">Add a product</a></div>
+    <form th:unless="${#lists.isEmpty(choices)}" th:action="@{/movements}" method="post" th:object="${form}" class="panel form-panel stack" id="movement-form">
+        <div th:if="${#fields.hasErrors('*')}" class="alert error" role="alert">Select a product and a valid quantity.</div>
+        <label>Product<select th:field="*{productId}" required id="product-choice"><option value="">Choose a product</option><option th:each="p : ${choices}" th:value="${p.id}" th:text="${p.name + ' · ' + p.sku}" th:attr="data-stock=${p.quantity}"></option></select></label>
+        <div class="stock-preview"><span>Current stock</span><strong id="current-stock">—</strong><span>units</span></div>
+        <div class="form-grid"><label>Operation<select th:field="*{type}" required id="operation-type"><option value="RECEIPT">Receipt</option><option value="SALE">Sale</option><option value="RETURN">Customer return</option><option value="WRITE_OFF">Write-off</option><option value="ADJUSTMENT">Stock count</option></select></label><label><span id="quantity-label">Quantity</span><input type="number" th:field="*{quantity}" min="1" max="1000000" required id="operation-quantity"></label></div>
+        <p class="form-hint" id="operation-hint">Units received from a supplier.</p>
+        <label>Note <span class="optional" id="note-optional">optional</span><textarea th:field="*{note}" maxlength="240" rows="3" placeholder="Supplier, receipt number or reason" id="operation-note"></textarea></label>
+        <div class="form-actions"><a class="button secondary" href="/movements">Cancel</a><button type="submit" class="button primary">Record operation</button></div>
+    </form>
+</main>
+</body>
+</html>

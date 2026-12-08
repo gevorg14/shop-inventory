@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Operations')}"></head>
+<body>
+<header th:replace="~{fragments :: header('movements')}"></header>
+<main class="container">
+    <div class="page-heading"><div><div class="eyebrow">EVERY CHANGE, RECORDED</div><h1>Operations</h1></div><a class="button primary" href="/movements/new">+ Record operation</a></div>
+    <div th:replace="~{fragments :: messages}"></div>
+    <section class="panel">
+        <form action="/movements" method="get" class="filters"><label class="search-label"><span class="sr-only">Search operations</span><input type="search" name="q" th:value="${q}" placeholder="Search product name or SKU" maxlength="120"></label><label><span class="sr-only">Operation type</span><select name="type"><option value="">All operations</option><option value="RECEIPT" th:selected="${type?.name() == 'RECEIPT'}">Receipt</option><option value="SALE" th:selected="${type?.name() == 'SALE'}">Sale</option><option value="RETURN" th:selected="${type?.name() == 'RETURN'}">Return</option><option value="WRITE_OFF" th:selected="${type?.name() == 'WRITE_OFF'}">Write-off</option><option value="ADJUSTMENT" th:selected="${type?.name() == 'ADJUSTMENT'}">Stock count</option></select></label><button class="button secondary" type="submit">Apply</button><a class="subtle-link" href="/movements">Reset</a></form>
+        <div th:replace="~{fragments :: operationTable(${movements.content})}"></div>
+        <div class="pagination"><span th:text="${movements.totalElements + ' operations'}"></span><div><a class="button secondary small-button" th:if="${movements.hasPrevious()}" th:href="@{/movements(page=${movements.number - 1},q=${q},type=${type})}">Previous</a><span th:text="${'Page ' + (movements.number + 1) + ' of ' + T(java.lang.Math).max(1, movements.totalPages)}"></span><a class="button secondary small-button" th:if="${movements.hasNext()}" th:href="@{/movements(page=${movements.number + 1},q=${q},type=${type})}">Next</a></div></div>
+    </section>
+</main>
+</body>
+</html>
