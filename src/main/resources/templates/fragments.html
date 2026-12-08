@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title + ' · Stockroom'}">Stockroom</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/app.css">
+    <script defer src="/js/app.js"></script>
+</head>
+<body>
+<header th:fragment="header(active)" class="header">
+    <a class="brand" href="/"><span class="brand-mark">S</span>Stockroom<span class="brand-label">Inventory</span></a>
+    <nav aria-label="Main navigation">
+        <a href="/" th:classappend="${active == 'overview'} ? 'selected'">Overview</a>
+        <a href="/products" th:classappend="${active == 'products'} ? 'selected'">Products</a>
+        <a href="/movements" th:classappend="${active == 'movements'} ? 'selected'">Operations</a>
+    </nav>
+    <details class="account">
+        <summary aria-label="Account menu"><span class="avatar" th:text="${#strings.toUpperCase(#strings.substring(username,0,1))}">A</span><span class="account-name" th:text="${username}">admin</span><span class="chevron"></span></summary>
+        <div class="account-menu"><span class="menu-caption" th:text="${isAdmin ? 'Administrator' : 'Employee'}"></span><a th:if="${isAdmin}" href="/users">Team accounts</a><form th:action="@{/logout}" method="post"><button type="submit">Sign out</button></form></div>
+    </details>
+</header>
+<div th:fragment="messages" class="messages" aria-live="polite">
+    <div th:if="${success}" class="alert success" th:text="${success}"></div>
+    <div th:if="${error}" class="alert error" role="alert" th:text="${error}"></div>
+</div>
+<div th:fragment="operationTable(items)" class="table-scroll">
+    <table>
+        <thead><tr><th>Product</th><th>Operation</th><th class="number">Change</th><th class="number">Stock after</th><th>Recorded by</th><th>Date</th></tr></thead>
+        <tbody>
+        <tr th:each="m : ${items}">
+            <td><strong th:text="${m.productName}"></strong><small th:text="${m.sku}"></small><small th:if="${!#strings.isEmpty(m.note)}" class="note" th:text="${m.note}"></small></td>
+            <td><span class="badge" th:classappend="${m.quantity > 0 ? 'positive' : 'neutral'}" th:text="${m.label}"></span></td>
+            <td class="number quantity" th:classappend="${m.quantity > 0 ? 'positive-text' : 'red-text'}" th:text="${(m.quantity > 0 ? '+' : '') + m.quantity}"></td>
+            <td class="number" th:text="${m.balanceAfter}"></td>
+            <td th:text="${m.createdBy}"></td><td class="date" th:text="${@view.time(m.createdAt)}"></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(items)}"><td colspan="6" class="empty">No operations yet.</td></tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

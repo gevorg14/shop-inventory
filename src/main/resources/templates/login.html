@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Sign in')}"></head>
+<body class="login-page">
+<main class="login-card">
+    <a class="brand" href="/login"><span class="brand-mark">S</span>Stockroom</a>
+    <div class="eyebrow">YOUR STORE, IN ORDER</div>
+    <h1>Welcome back.</h1><p class="muted">Sign in to manage your inventory.</p>
+    <div th:if="${param.error}" class="alert error" role="alert">Incorrect username or password.</div>
+    <div th:if="${param.logout}" class="alert success">You have signed out.</div>
+    <form th:action="@{/login}" method="post" class="stack">
+        <label>Username<input name="username" autocomplete="username" required autofocus maxlength="40"></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="button primary full" type="submit">Sign in</button>
+    </form>
+    <div th:if="${demo}" class="demo-hint"><strong>Local demo</strong><span>Sign in as admin or staff with your local demo password.</span></div>
+</main>
+<span class="login-footer">A little less counting. A little more clarity.</span>
+</body>
+</html>

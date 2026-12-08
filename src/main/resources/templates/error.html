@@ -1,0 +1,5 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Something went wrong')}"></head>
+<body class="login-page"><main class="login-card"><a class="brand" href="/"><span class="brand-mark">S</span>Stockroom</a><h1 th:text="${status == 403 ? 'Access denied.' : (status == 404 ? 'Page not found.' : 'Something went wrong.')}"></h1><p class="muted" th:text="${status == 403 ? 'Your account cannot perform this action. For an expired form, reload the page and try again.' : (status == 413 ? 'The file is too large. Use a CSV file under 1 MB.' : 'Go back and try again.')}"></p><a class="button primary" href="/">Back to overview</a></main></body>
+</html>
